@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Life Organizer</title>
+  <link rel="stylesheet" href="STO.css"> 
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Student Life Organizer</h1>
+        <div class="subtitle">All-in-one student app · Offline-ready · Uses localStorage</div>
+      </div>
+      <div>
+        <button id="notifyBtn" class="btn ghost">Enable Notifications</button>
+      </div>
+    </header>
+
+    <div class="left">
+      <section class="card timetable">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <strong>Timetable / Class Schedule</strong>
+          <div style="font-size:13px;color:var(--muted)">Add subjects directly into the day cells</div>
+        </div>
+        <div class="week" id="weekGrid"></div>
+      </section>
+
+      <section class="card todo-list">
+        <strong>To-Do List (Weekly)</strong>
+        <div class="small" style="margin-bottom:8px">Add tasks per weekday. Add multiple tasks per day.</div>
+        <div id="todoContainer"></div>
+      </section>
+
+      <section class="card notes">
+        <strong>Notes</strong>
+        <div class="small">Create subject bullets, add notes per subject.</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="newNoteSubj" placeholder="New subject name" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+          <button id="addNoteSubj" class="btn">Add</button>
+        </div>
+        <div id="notesContainer" style="margin-top:10px"></div>
+      </section>
+    </div>
+
+    <aside class="right">
+      <section class="card timer">
+        <strong>Study Timer</strong>
+        <div class="small">Choose subject, set minutes, start timer. Notifications when time completes.</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <select id="timerSubj" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef8"></select>
+          <input id="timerMin" type="number" min="1" value="25" style="width:90px;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+        </div>
+        <div class="timer-controls" style="margin-top:8px">
+          <div style="font-size:24px;font-weight:700" id="timerDisplay">25:00</div>
+          <div style="flex:1"></div>
+          <button id="startTimer" class="btn">Start</button>
+          <button id="pauseTimer" class="btn ghost">Pause</button>
+          <button id="stopTimer" class="btn ghost">Stop</button>
+        </div>
+      </section>
+
+      
+
+      <section class="card quote">
+        <strong>Daily Motivational Quote</strong>
+        <div id="quoteText" style="margin-top:8px;font-style:italic" class="small">Loading...</div>
+        <div style="margin-top:8px;text-align:right"><button id="nextQuote" class="btn ghost">Another</button></div>
+      </section>
+
+    </aside>
+
+    <footer>Combines 5 tools: Timetable, To-Do, Timer, Notes, Attendance · Data stored locally in your browser</footer>
+  </div>
+
+<script src="STO.js"></script>
+</body>
+</html>
